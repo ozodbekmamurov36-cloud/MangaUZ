@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MangaUZ — Manga O'qish Platformasi</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="ampam.js" defer></script>
+</head>
+<body>
+
+<div class="tc" id="tc"></div>
+
+<!-- ============ HOME ============ -->
+<div id="pg-home" class="page active">
+  <nav class="nav">
+    <div class="logo" onclick="go('home')">MANGA<span>UZ</span></div>
+    <div class="nav-r" id="navG">
+      <span class="nl" onclick="go('search')">🔍 Qidirish</span>
+      <span class="nl" onclick="go('genres')">📚 Janrlar</span>
+      <button class="nb nb-o" onclick="go('login')">Kirish</button>
+    </div>
+    <div class="nav-r" id="navU" style="display:none">
+      <span class="nl" onclick="go('search')">🔍</span>
+      <span class="nl" onclick="go('profile')">📚 Kutubxona</span>
+      <div class="nav-av" onclick="go('profile')" id="navAv">Uz</div>
+    </div>
+  </nav>
+  <div class="hero">
+    <div class="hero-grid"></div>
+    <div class="hero-inner">
+      <div class="badge"> O'ZBEKCHA PLATFORM</div>
+      <h1>MANGA O'QIB<br><em>ZAVQLANING</em></h1>
+      <p>Eng mashhur mangalarni bepul o'qing. Har kuni yangi boblar qo'shiladi.</p>
+      <div class="hbtns">
+        <button class="bp" onclick="go('search')">🔥 Katalogga O'tish</button>
+        <button class="bs" onclick="go('register')">Hoziroq Boshlang</button>
+      </div>
+    </div>
+  </div>
+  <div class="stats">
+    <div><div class="sn">12,450+</div><div class="sl">MANGA</div></div>
+    <div><div class="sn">350K+</div><div class="sl">FOYDALANUVCHI</div></div>
+    <div><div class="sn">2.1M+</div><div class="sl">BOB</div></div>
+    <div><div class="sn">BEPUL</div><div class="sl">100% TEKIN</div></div>
+  </div>
+  <div class="sec">
+    <div class="sec-h">
+      <div class="sec-t">🔥 Trend Mangalar</div>
+      <span class="sa" onclick="go('search')">HAMMASINI KO'R →</span>
+    </div>
+    <div class="mg" id="gTrend"></div>
+  </div>
+  <div class="sec" style="border-top:1px solid var(--border)">
+    <div class="sec-h">
+      <div class="sec-t">🆕 Yangi Boblar</div>
+      <span class="sa" onclick="go('search')">HAMMASINI KO'R →</span>
+    </div>
+    <div class="mg" id="gNew"></div>
+  </div>
+  <div class="sec" style="border-top:1px solid var(--border)">
+    <div class="sec-h"><div class="sec-t">📚 Janrlar</div></div>
+    <div class="gw" id="gPills"></div>
+  </div>
+  <footer>
+    <div class="fg2">
+      <div><div class="flo">MANGA<span>UZ</span></div><p class="fdesc">O'zbekistonning eng yirik manga platformasi. Bepul o'qing!</p></div>
+      <div><div class="fct">PLATFORMA</div><span class="fl2" onclick="go('home')">Bosh sahifa</span><span class="fl2" onclick="go('search')">Katalog</span><span class="fl2">Yangiliklar</span></div>
+      <div><div class="fct">JANRLAR</div><span class="fl2">Aksion</span><span class="fl2">Romantika</span><span class="fl2">Fantastika</span><span class="fl2">Komediya</span></div>
+      <div><div class="fct">YORDAM</div><span class="fl2">Biz haqimizda</span><span class="fl2">Aloqa</span><span class="fl2">Maxfiylik</span></div>
+    </div>
+    <div class="fbot">
+      <div class="fcp">© 2026 MangaUZ. Barcha huquqlar himoyalangan.</div>
+      <div class="fcp">Made with ❤️ in Uzbekistan</div>
+    </div>
+  </footer>
+</div>
+
+<!-- ============ LOGIN ============ -->
+<div id="pg-login" class="page">
+  <div class="auth-wrap">
+    <div class="auth-box">
+      <div class="auth-logo">MANGA<span>UZ</span></div>
+      <div class="auth-sub">Dunyoning eng yaxshi mangalarini o'qing</div>
+      <div class="tabs">
+        <button class="tab on" id="t1" onclick="aTab('login')">Kirish</button>
+        <button class="tab" id="t2" onclick="aTab('register')">Ro'yxat</button>
+      </div>
+      <!-- LOGIN -->
+      <div id="fLogin">
+        <div class="fg"><label class="fl">EMAIL YOKI USERNAME</label>
+          <input class="fi" id="lEm" placeholder="email@gmail.com">
+          <div class="fe" id="lEmE">Email to'g'ri kiriting</div>
+        </div>
+        <div class="fg"><label class="fl">PAROL</label>
+          <input class="fi" type="password" id="lPw" placeholder="••••••••">
+          <div class="fe" id="lPwE">Parol kamida 6 ta belgi</div>
+        </div>
+        <div class="aforg"><a href="#">Parolni unutdingizmi?</a></div>
+        <div class="fcheck"><input type="checkbox" id="rem"><label for="rem">Meni eslab qol</label></div>
+        <button class="bfull" onclick="doLogin()">KIRISH →</button>
+        <div class="divider"><span>YOKI</span></div>
+        <div class="sbts">
+          <button class="sbt" onclick="socL('Google')">🔍 Google</button>
+          <button class="sbt" onclick="socL('Telegram')">✈️ Telegram</button>
+        </div>
+        <div class="asw">Hisob yo'qmi? <a onclick="aTab('register')">Ro'yxatdan o'ting</a></div>
+      </div>
+      <!-- REGISTER -->
+      <div id="fReg" style="display:none">
+        <div class="fg"><label class="fl">FOYDALANUVCHI NOMI</label>
+          <input class="fi" id="rUn" placeholder="mangafan123">
+          <div class="fe" id="rUnE">Kamida 3 ta belgi</div>
+        </div>
+        <div class="fg"><label class="fl">EMAIL</label>
+          <input class="fi" type="email" id="rEm" placeholder="email@gmail.com">
+          <div class="fe" id="rEmE">Email to'g'ri formatda kiriting</div>
+        </div>
+        <div class="fg"><label class="fl">PAROL</label>
+          <input class="fi" type="password" id="rPw" placeholder="••••••••">
+          <div class="fe" id="rPwE">Kamida 6 ta belgi</div>
+        </div>
+        <div class="fg"><label class="fl">PAROLNI TASDIQLANG</label>
+          <input class="fi" type="password" id="rPw2" placeholder="••••••••">
+          <div class="fe" id="rPw2E">Parollar mos kelmadi</div>
+        </div>
+        <div class="fcheck"><input type="checkbox" id="agr"><label for="agr">
+          <a href="#">Shartlar</a> va <a href="#">Maxfiylik</a>ga roziman
+        </label></div>
+        <button class="bfull" onclick="doReg()">RO'YXATDAN O'TISH →</button>
+        <div class="divider"><span>YOKI</span></div>
+        <div class="sbts">
+          <button class="sbt" onclick="socL('Google')">🔍 Google</button>
+          <button class="sbt" onclick="socL('Telegram')">✈️ Telegram</button>
+        </div>
+        <div class="asw">Hisob bormi? <a onclick="aTab('login')">Kiring</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ DETAIL ============ -->
+<div id="pg-detail" class="page">
+  <nav class="nav">
+    <div class="logo" onclick="go('home')">MANGA<span>UZ</span></div>
+    <div class="nav-r">
+      <span class="nl" onclick="go('search')">🔍 Qidirish</span>
+      <span class="nl" id="detNU" onclick="go('profile')"></span>
+    </div>
+  </nav>
+  <div class="det" id="detC"></div>
+</div>
+
+<!-- ============ READER ============ -->
+<div id="pg-reader" class="page">
+  <div class="rdr">
+    <div class="rtop">
+      <div class="rt-ti" id="rdrTi">Manga · <strong>Bob 1</strong></div>
+      <div class="rctl">
+        <button class="rbtn" onclick="go('detail')">← Orqaga</button>
+        <button class="rbtn" id="rModeB" onclick="toggleMode()">📜 Vertikal</button>
+        <button class="rbtn" id="fsBtn" onclick="toggleFS()">⛶</button>
+      </div>
+    </div>
+    <div class="rcont" id="rdrCont"></div>
+    <div class="rnav">
+      <button class="rnb" onclick="prevCh()">← Oldingi</button>
+      <div class="rprog"><div class="rpb" id="rpb" style="width:25%"></div></div>
+      <button class="rnb" onclick="nextCh()">Keyingi →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ SEARCH ============ -->
+<div id="pg-search" class="page">
+  <nav class="nav">
+    <div class="logo" onclick="go('home')">MANGA<span>UZ</span></div>
+    <div class="nav-r">
+      <span class="nl" onclick="go('home')">🏠 Bosh sahifa</span>
+      <span class="nl" id="srchNU" onclick="go('profile')"></span>
+    </div>
+  </nav>
+  <div class="srch">
+    <div class="back" onclick="go('home')">← Bosh sahifaga</div>
+    <h1 style="font-family:'Bebas Neue',sans-serif;font-size:34px;letter-spacing:3px;margin-bottom:22px;">📚 MANGA KATALOGI</h1>
+    <div class="sbw">
+      <span class="sico">🔍</span>
+      <input class="sbar" id="sInp" placeholder="Manga nomini yozing..." oninput="doSearch()">
+    </div>
+    <div class="sfilt">
+      <select class="fsel" id="fG" onchange="doSearch()">
+        <option value="">Barcha janrlar</option>
+        <option>Aksion</option><option>Romantika</option><option>Fantastika</option>
+        <option>Komediya</option><option>Triller</option><option>Sport</option>
+        <option>Sehrgarlik</option><option>Drama</option>
+      </select>
+      <select class="fsel" id="fS" onchange="doSearch()">
+        <option value="">Holati</option>
+        <option>Davom etmoqda</option><option>Tugallangan</option>
+      </select>
+      <select class="fsel" id="fSo" onchange="doSearch()">
+        <option>Mashhurlik bo'yicha</option>
+        <option>Yangiligi bo'yicha</option>
+        <option>Reyting bo'yicha</option>
+      </select>
+    </div>
+    <div style="color:var(--muted);font-size:13px;margin-bottom:14px;" id="sRc"></div>
+    <div class="mg" id="sGrid"></div>
+  </div>
+</div>
+
+<!-- ============ PROFILE ============ -->
+<div id="pg-profile" class="page">
+  <nav class="nav">
+    <div class="logo" onclick="go('home')">MANGA<span>UZ</span></div>
+    <div class="nav-r">
+      <span class="nl" onclick="go('home')">🏠 Bosh sahifa</span>
+      <button class="nb nb-o" onclick="doLogout()">Chiqish</button>
+    </div>
+  </nav>
+  <div class="prof" id="profC"></div>
+</div>
+
+<!-- ============ GENRES ============ -->
+<div id="pg-genres" class="page">
+  <nav class="nav">
+    <div class="logo" onclick="go('home')">MANGA<span>UZ</span></div>
+    <div class="nav-r"><span class="nl" onclick="go('home')">🏠 Bosh sahifa</span></div>
+  </nav>
+  <div class="sec" style="max-width:1200px;margin:0 auto;">
+    <div class="back" onclick="go('home')">← Bosh sahifaga</div>
+    <h1 style="font-family:'Bebas Neue',sans-serif;font-size:38px;letter-spacing:3px;margin-bottom:28px;">📚 BARCHA JANRLAR</h1>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:11px;" id="allG"></div>
+  </div>
+</div>
+</body>
+</html>
